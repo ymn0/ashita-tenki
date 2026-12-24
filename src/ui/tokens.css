@@ -1,0 +1,36 @@
+/* 自動生成。直接編集せず design/tokens.json を変更する。 */
+:root {
+  color-scheme: dark;
+  --c-bg: #0e0c0a;
+  --c-surface: #1b1713;
+  --c-border: #3a3129;
+  --c-border-input: #8c7c6c;
+  --c-text: #f3ebe0;
+  --c-text-muted: #b8ab9b;
+  --c-accent: #ffb52e;
+  --c-on-accent: #1c1300;
+  --c-danger: #ff917c;
+  --c-board: #14100d;
+  --c-dot-on: #ffb52e;
+  --c-dot-off: #2b241e;
+  --t-sm: 400 0.875rem/1.5714285714285714 var(--font);
+  --t-base: 400 1rem/1.625 var(--font);
+  --t-lg: 700 1.25rem/1.5 var(--font);
+  --t-xl: 700 1.75rem/1.3571428571428572 var(--font);
+  --s-4: 0.25rem;
+  --s-8: 0.5rem;
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-24: 1.5rem;
+  --s-32: 2rem;
+  --s-48: 3rem;
+  --r-md: 8px;
+  --r-board: 4%;
+  --control: 3rem;
+  --focus: 3px;
+  --line: 1px;
+  --page: 40rem;
+  --board-ratio: 1.4166666666666667;
+  --fast: 120ms;
+  --font: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+}
