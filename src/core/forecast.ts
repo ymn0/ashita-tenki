@@ -8,7 +8,7 @@ export class FormatError extends Error {}
 
 /** 端末に保存する単位。日付で引けるため、日が変わっても違う日の天気を出さない。 */
 export interface Snapshot {
-  v: 1;
+  v: 2;
   areaCode: string;
   reportedAt: string;
   /** キーは日本時間の日付（YYYY-MM-DD） */
@@ -40,7 +40,7 @@ export function toSnapshot(json: unknown, area: Area, now: number): Snapshot {
       if (code && !isKnownCode(code)) unknown.add(code);
       weather[jstDate(Date.parse(times[i] as string))] = markOf(code);
     });
-    return { v: 1, areaCode: area.areaCode, reportedAt: report["reportDatetime"], weather, unknownCodes: [...unknown], fetchedAt: now };
+    return { v: 2, areaCode: area.areaCode, reportedAt: report["reportDatetime"], weather, unknownCodes: [...unknown], fetchedAt: now };
   }
   throw new FormatError("area");
 }
@@ -52,7 +52,7 @@ const isMark = (v: unknown): boolean => v === null
 
 /** 保存された値を検査する。壊れているか、別の地域のものなら使わない。 */
 export function readSnapshot(v: unknown, areaCode: string): Snapshot | null {
-  return isObj(v) && v["v"] === 1 && v["areaCode"] === areaCode && isTime(v["reportedAt"]) && Number.isFinite(v["fetchedAt"])
+  return isObj(v) && v["v"] === 2 && v["areaCode"] === areaCode && isTime(v["reportedAt"]) && Number.isFinite(v["fetchedAt"])
     && Array.isArray(v["unknownCodes"]) && isObj(v["weather"]) && Object.values(v["weather"]).every(isMark) ? (v as unknown as Snapshot) : null;
 }
 

@@ -80,7 +80,7 @@ test("保存: 別の地域と、壊れた値は使わない", () => {
   const s = JSON.parse(JSON.stringify(toSnapshot(kanagawa17(), YOKOHAMA, 1)));
   assert.ok(readSnapshot(s, "140010")); assert.equal(readSnapshot(s, "140020"), null);
   assert.equal(readSnapshot({ ...s, weather: { "2026-12-25": { main: "x" } } }, "140010"), null);
-  assert.equal(readSnapshot({ ...s, v: 2 }, "140010"), null); assert.equal(readSnapshot(null, "140010"), null);
+  assert.equal(readSnapshot({ ...s, v: 1 }, "140010"), null); assert.equal(readSnapshot(null, "140010"), null);
 });
 test("画面の言葉: 状態ごとの表示", () => {
   const s = toSnapshot(kanagawa17(), YOKOHAMA, at("24T17:05"));
@@ -162,4 +162,12 @@ test("紙芝居: 一時停止、長い中断、地域の変更", () => {
   assert.equal(p.toggle(), false); run(100); assert.equal(st.seen.at(-1), "ときどき");
   p.stop(); st.t += 86_400_000; p.tick(); assert.ok(st.next);
   p.reset(); assert.equal(st.seen.at(-1), "blank"); p.set([{ kind: "text", text: "調整中" }]); assert.equal(st.seen.at(-1), "調整中"); assert.equal(st.next, null);
+});
+test("天気コード: 朝の霧、雷を伴う雨、みぞれ", () => {
+  assert.deepEqual(markOf("130"), { main: "clear" }); assert.deepEqual(markOf("131"), { main: "clear" });
+  assert.deepEqual(markOf("218"), { main: "cloudy", join: "then", sub: "mixed" });
+  assert.deepEqual(markOf("240"), { main: "cloudy", join: "sometimes", sub: "rain" });
+  assert.deepEqual(markOf("329"), { main: "rain", join: "briefly", sub: "mixed" });
+  assert.deepEqual(markOf("426"), { main: "snow", join: "then", sub: "mixed" });
+  assert.deepEqual(markOf("427"), { main: "snow", join: "briefly", sub: "mixed" });
 });
